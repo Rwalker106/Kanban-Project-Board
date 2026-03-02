@@ -7,8 +7,8 @@ from sqlalchemy import Integer, String, Date, DateTime, Enum
 from datetime import datetime, timezone
 import enum
 from flask_wtf import FlaskForm
-from wtforms.validators import DataRequired, URL
-from wtforms import BooleanField, DateField, DateTimeField, SelectField, StringField, SubmitField, URLField
+from wtforms.validators import DataRequired
+from wtforms import DateField, SelectField, StringField, SubmitField
 from dotenv import load_dotenv
 import os
 from flask_wtf.csrf import CSRFProtect

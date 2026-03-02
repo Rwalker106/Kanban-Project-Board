@@ -25,11 +25,11 @@ block content %}
         style="--column-color: {{ task.column.color }};">
         <h5>{{ task.title }}</h5>
         <p>{{ task.description }}</p>
-        <span>{{ task.priority.value }}</span>
-        <span class="due_date 
+        <span>Priority: {{ task.priority.value | upper}}</span>
+        <br><span class="due_date 
         {% if task.due_date < today %}overdue
         {% elif (task.due_date - today).days <=3 %}due-soon
-      {% endif %}"> 📅 {{ task.due_date }}</span>
+      {% endif %}"> {{ task.due_date }}  📅</span>
         <div class="task-actions">
           <a
             href="{{ url_for('edit_task', task_id=task.id) }}"
