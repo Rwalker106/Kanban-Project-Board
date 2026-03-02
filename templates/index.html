@@ -1,0 +1,116 @@
+{% extends 'base.html' %} {% block title %}Kanban ToDo List{% endblock %} {%
+block content %}
+<div class="sort-controls">
+    <a href="{{ url_for('home', sort='default') }}" 
+       class="btn btn-sm {% if sort == 'default' %}btn-primary{% else %}btn-outline-primary{% endif %}">Default</a>
+    <a href="{{ url_for('home', sort='due_date') }}" 
+       class="btn btn-sm {% if sort == 'due_date' %}btn-primary{% else %}btn-outline-primary{% endif %}">Due Date</a>
+    <a href="{{ url_for('home', sort='priority') }}" 
+       class="btn btn-sm {% if sort == 'priority' %}btn-primary{% else %}btn-outline-primary{% endif %}">Priority</a>
+</div>
+<div class="kanban-board">
+  {% for column in columns %}
+  <div class="column" style="border-top: 3px solid {{ column.color }}">
+    <h3>{{ column.name }}</h3>
+
+    <div
+      class="task-list"
+      data-column-id="{{ column.id }}"
+      data-color="{{column.color}}"
+    >
+      {% for task in column.tasks %}
+      <div
+        class="task-card priority-{{ task.priority.value }}"
+        data-task-id="{{ task.id }}"
+        style="--column-color: {{ task.column.color }};">
+        <h5>{{ task.title }}</h5>
+        <p>{{ task.description }}</p>
+        <span>{{ task.priority.value }}</span>
+        <span class="due_date 
+        {% if task.due_date < today %}overdue
+        {% elif (task.due_date - today).days <=3 %}due-soon
+      {% endif %}"> 📅 {{ task.due_date }}</span>
+        <div class="task-actions">
+          <a
+            href="{{ url_for('edit_task', task_id=task.id) }}"
+            class="btn btn-sm btn-warning"
+            >Edit</a
+          >
+          <form
+            method="POST"
+            action="{{ url_for('delete_task', task_id=task.id) }}"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button
+              type="submit"
+              class="btn btn-sm btn-danger"
+              onclick="
+                return confirm('Are you sure you want to delete this task?');
+              "
+            >
+              Del
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="no-tasks" {% if column.tasks %}style="display:none" {% endif %}>
+        No tasks yet
+      </p>
+    </div>
+  </div>
+  {% endfor %} {% block scripts %} {{ super() }}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+  <script>
+    document.querySelectorAll(".task-list").forEach(function (column) {
+      new Sortable(column, {
+        group: "kanban",
+        animation: 150,
+        ghostClass: "sortable-ghost",
+        dragClass: "sortable-drag",
+        onEnd: function (evt) {
+          console.log("onEnd fired");
+          const taskId = evt.item.dataset.taskId;
+          const columnId = evt.to.dataset.columnId;
+          const sortOrder = evt.newIndex;
+          const columnColor = evt.to.dataset.color; // get the color of destination column
+
+          // Hide "No tasks yet" in destination column
+          const destNoTasks = evt.to.querySelector(".no-tasks");
+          if (destNoTasks) destNoTasks.style.display = "none";
+
+          // Show "No tasks yet" in source column if now empty
+          const srcNoTasks = evt.from.querySelector(".no-tasks");
+          if (
+            srcNoTasks &&
+            evt.from.querySelectorAll(".task-card").length === 0
+          ) {
+            srcNoTasks.style.display = "block";
+          }
+
+          console.log("task_id:", taskId, "column_id:", columnId);
+
+          fetch("/update_task", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              task_id: taskId,
+              column_id: columnId,
+              sort_order: sortOrder,
+            }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              console.log("Response:", data);
+              if (data.success) {
+                // update the shadow color without refreshing
+                evt.item.style.setProperty("--column-color", columnColor);
+              }
+            })
+            .catch((error) => console.error("Error:", error));
+        },
+      });
+    });
+  </script>
+  {% endblock %} {% endblock %}
+</div>

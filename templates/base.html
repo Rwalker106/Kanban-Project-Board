@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block styles %}
+    {{ bootstrap.load_css() }}
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    {% endblock %}
+    <title>{% block title %}{% endblock %}</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark px-3">
+        <a class="navbar-brand" href="{{ url_for('home') }}">Kanban Board</a>
+        <div>
+        <a href="{{ url_for('add_task') }}" class="btn btn-secondary">+ Add Task</a>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+
+    {% block scripts %}
+    {{ bootstrap.load_js() }}
+
+    {% endblock %}
+  </body>
+</html>

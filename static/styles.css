@@ -1,0 +1,117 @@
+body {
+    background-color: #dfbd76a4;  /* goldend tan */
+    border-left: 8px solid #3a7bd5;
+    border-right: 8px solid #3a7bd5;
+    min-height: 100vh;
+}
+.navbar {
+    background-color: #3a7bd5 !important;  /* match the card/border blue */
+    color: #e0e0e0;
+}
+.navbar-brand{
+    color: #e0e0e0;
+}
+
+.kanban-board {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-x: auto;
+    /*border-left: 8px solid #5b9beb;
+    border-right: 8px solid #5b9beb; */
+}
+
+.column {
+    flex: 1;
+    min-width: 250px;
+    background-color: #423f2b4f;  /* slightly lighter navy */
+    border-radius: 8px;
+    padding: 1rem;
+    color: #e0e0e0;  /* light text so it's readable */
+}
+
+.task-card {
+    background-color: #3a7bd5;  /* medium navy for cards */
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    box-shadow: none;
+    color: #e0e0e0;
+    cursor: grab;
+    position: relative; 
+    box-shadow: 0 4px 20px 5px var(--column-color) !important;
+}
+
+.dragging {
+    opacity: 0.4;
+    background-color: #f0f0f0;
+}
+.task-list {
+    min-height: 50px;  /* allows dropping into empty columns */
+}
+
+.sortable-ghost {
+    opacity: 0;  /* hides the original card while dragging */
+}
+
+.sortable-drag {
+    opacity: 1;
+    cursor: grabbing;
+}
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+}
+.btn.btn-danger {
+    background-color: #926819 !important;
+    border-color: #926819 !important;
+}
+
+.btn.btn-warning{
+    background-color:#dfbd76a4 !important;
+    border-color: #dfbd76a4 !important;
+}
+.priority-low {
+    border-left: 4px solid #2a9d8f;      /* teal green */
+}
+
+.priority-medium {
+    border-left: 4px solid #f4a261;      /* warm orange */
+}
+
+.priority-high {
+    border-left: 4px solid #e63946;      /* soft red */
+}
+
+.priority-urgent {
+    border-left: 4px solid #9b2335;      /* deep red */
+    animation: pulse 1.5s infinite;      /* subtle pulse for urgent */
+}
+
+@keyframes pulse {
+    0%   { border-left-color: #9b2335; }
+    50%  { border-left-color: #ff6b6b; }
+    100% { border-left-color: #9b2335; }
+}
+.sort-controls {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+.due-date {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.overdue {
+    color: #e63946;
+    font-weight: bold;
+}
+
+.due-soon {
+    color: #f4a261;
+    font-weight: bold;
+}
