@@ -23,10 +23,9 @@ block content %}
         class="task-card priority-{{ task.priority.value }}"
         data-task-id="{{ task.id }}"
         style="--column-color: {{ task.column.color }};">
-        <div class="pushpin priority--{{ task.priority.value }}">📌</div>
         <h5>{{ task.title }}</h5>
         <p>{{ task.description }}</p>
-        <span>Priority: {{ task.priority.value | upper}}</span>
+        <span class="priority-label" style="display: flex; align-items: center;">Priority: {{ task.priority.value | upper}} <span class="priority-symbol"></span></span>
         <br><span class="due_date 
         {% if task.due_date < today %}overdue
         {% elif (task.due_date - today).days <=3 %}due-soon
